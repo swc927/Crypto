@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glowgrid Crypto by SWC</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="glow-header">
+      <h1>Glowgrid Crypto <span class="by">by SWC</span></h1>
+      <div class="controls">
+        <button id="refreshNews" class="btn glow">Refresh News</button>
+        <div class="watch-add">
+          <input id="symbolInput" type="text" placeholder="Add symbol like BTCUSDT" />
+          <button id="addSymbolBtn" class="btn">Add</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="grid" class="grid">
+      <section class="card glow" data-module="ticker-board" draggable="true">
+        <div class="card-header">
+          <h2>Live Prices</h2>
+          <div class="sub">Source Binance Spot Websocket</div>
+        </div>
+        <div id="tickerBoard" class="ticker-board"></div>
+      </section>
+
+      <section class="card glow" data-module="chart" draggable="true">
+        <div class="card-header">
+          <h2 id="chartTitle">Chart BTCUSDT</h2>
+          <div class="sub">SMA 20 EMA 12 RSI 14</div>
+        </div>
+        <canvas id="chartCanvas" width="900" height="320"></canvas>
+        <div id="indicators" class="indicators"></div>
+      </section>
+
+      <section class="card glow" data-module="news" draggable="true">
+        <div class="card-header">
+          <h2>Daily Crypto News</h2>
+          <div class="sub">CoinDesk Cointelegraph CryptoSlate Cryptonews</div>
+        </div>
+        <ul id="newsList" class="news-list"></ul>
+      </section>
+
+      <section class="card glow" data-module="about" draggable="true">
+        <div class="card-header"><h2>About</h2></div>
+        <div class="about">
+          <p>This dashboard streams live crypto prices and fetches crypto headlines. You can drag cards to arrange your layout. Your layout is saved in the browser.</p>
+          <ul class="about-points">
+            <li>Prices update from Binance websocket without keys.</li>
+            <li>News is fetched from public RSS through a harmless CORS bridge. Replace it with your own serverless proxy for production.</li>
+            <li>No tracking parameters in links. We scrub common trackers.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>Built with vanilla JS. No build tools needed. Host it on GitHub Pages.</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
