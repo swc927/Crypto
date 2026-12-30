@@ -34,3 +34,7 @@ A single page crypto dashboard with a glow aesthetic. It streams live prices thr
 
 ## License
 MIT
+
+## Tool update
+
+Prevent duplicate reconnect loops when adding symbols and cancel stale retries.

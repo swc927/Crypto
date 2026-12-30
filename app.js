@@ -53,11 +53,13 @@ function wsUrlFor(symbols){
   return `wss://stream.binance.com:9443/stream?streams=${streams}`;
 }
 
+let retryTimer;
 function connectWS(){
-  if(ws) try { ws.close(); } catch {}
+  clearTimeout(retryTimer);
+  if(ws) try { ws.onclose = null; ws.close(); } catch {}
   ws = new WebSocket(wsUrlFor(symbols));
   ws.onopen = () => console.log("WS open");
-  ws.onclose = () => { console.log("WS closed, retry soon"); setTimeout(connectWS, 3000); };
+  ws.onclose = () => { console.log("WS closed, retry soon"); retryTimer = setTimeout(connectWS, 3000); };
   ws.onerror = err => console.log("WS error", err);
   ws.onmessage = evt => {
     try{

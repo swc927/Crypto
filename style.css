@@ -104,3 +104,15 @@ input#symbolInput{
   .card[data-module="chart"]{ grid-column: span 12; }
   .card[data-module="news"]{ grid-column: span 12; max-height: none; }
 }
+
+@media screen and (max-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .topbar, .actions, .buttons, .row, .hero, .hero_actions, .stage-controls, .prompt-actions, .pillset { flex-wrap: wrap; }
+  .panel, .stage, .card, .controls, .field, .hero_actions, .stage-wrap, .slide-body, input, select, textarea, button {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  button { white-space: normal; overflow-wrap: anywhere; }
+  .grid .card[data-module] { grid-column:1; } .glow-header, .watch-add { flex-wrap:wrap; } canvas { max-width:100%; }
+}
